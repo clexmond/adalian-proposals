@@ -7,12 +7,12 @@ This change adds asteroid-level auction behavior for expired prepaid lot leases,
 Each asteroid has `PrepaidAgreementAuctionSettings` keyed to the asteroid, not to individual lots. The settings are:
 
 - `mode`: `MANUAL` or `AUTO`
-- `initial_period`: seconds before the descending auction begins
+- `grace_period`: seconds before the descending auction begins
 
 Defaults:
 
 - mode: `MANUAL`
-- initial period: `0`
+- grace period: `0`
 - fixed auction duration: `7 days`
 - fixed price steps: `168` hourly steps
 - starting price: `1,000,000,000,000 SWAY`
@@ -32,7 +32,7 @@ The asteroid controller may cancel an active explicit auction with `CancelPrepai
 
 In auto mode, expired building-lot leases do not require an explicit auction component to be created. The auction is implicit once the lease expires.
 
-Pricing is based on elapsed time since the expired lease’s `end_time`, plus the asteroid’s configured `initial_period`. During the initial period, the auction remains at the maximum price. After that, it descends according to the fixed hourly table.
+Pricing is based on elapsed time since the expired lease’s `end_time`, plus the asteroid’s configured `grace_period`. During the grace period, the auction remains at the maximum price. After that, it descends according to the fixed hourly table.
 
 ## Renewal
 
@@ -67,7 +67,7 @@ The implementation includes tests for:
 - auction settings storage
 - manual start and cancel
 - fixed 7-day auction pricing
-- initial-period pricing behavior
+- grace period pricing behavior
 - auction purchase proceeds
 - expired lease renewal by building controller
 - ship/empty-lot behavior bypassing auction requirements
